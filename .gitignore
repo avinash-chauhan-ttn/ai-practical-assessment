@@ -1,0 +1,8 @@
+node_modules/
+database/tickets.db
+database/test-tickets.db
+.env
+dist/
+.DS_Store
+*.log
+.cursor/reviews/
