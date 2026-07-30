@@ -12,7 +12,7 @@ Core Support Ticket Management System with enforced status state machine, commen
 2. Comments
 3. Keyword search + status filter
 4. State machine enforced backend + frontend error UX
-5. Integration tests (`npm test`)
+5. Integration tests (`pnpm test`)
 6. SDD traceability: spec → code → tests → acceptance criteria
 
 ## API

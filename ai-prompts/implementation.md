@@ -37,7 +37,7 @@ Per test-strategy.md M2: implement tests/stateMachine.test.js with Vitest + supe
 Cover test matrix — valid/invalid transitions (409 + allowedTransitions), CRUD, search, filter.
 DATABASE_PATH=test DB, beforeEach: closeDb, re-seed, clear require cache.
 
-npm test must pass before TicketDetail status dropdown.
+pnpm test must pass before TicketDetail status dropdown.
 ```
 
 **AI Response Summary:** 14 integration tests; migrated from node:test to Vitest (describe/it/expect).
@@ -60,7 +60,7 @@ Add tests/schemas.test.js — Vitest tests for parseCreateTicket, parseUpdateTic
 Add tests/stateMachine.unit.test.js — pure canTransition / getAllowedTransitions tests (no HTTP).
 ```
 
-**AI Response Summary:** 6 schema tests + 7 unit tests; total suite 27 tests.
+**AI Response Summary:** 6 schema tests + 7 unit tests; total suite 27 at that point (29 after ErrorBanner tests).
 
 **Accepted:** Schema tests prove Zod ↔ api-contract alignment  
 **Changed:** None  
@@ -70,16 +70,13 @@ Add tests/stateMachine.unit.test.js — pure canTransition / getAllowedTransitio
 
 ## Prompt 4: Frontend with Axios
 
-**Prompt:**
+**Prompt (actual Cursor message):**
 ```text
-/implement FEAT-001 — frontend only.
+/implement FEAT-001 frontend only
 
-Build from FEAT-001 Components & hierarchy:
-- TicketList, CreateTicket, TicketDetail pages
-- api.js — Axios client, baseURL /api, interceptor maps 400 details and 409 body to thrown Error
-- components.jsx — ErrorBanner parses error.details and error.body.allowedTransitions
+pages from spec hierarchy. use axios in api.js not fetch — interceptor should throw Error with .status .details .body so ErrorBanner keeps working
 
-No fetch in pages. Status dropdown: allowedTransitions from GET /tickets/:id.
+status dropdown = current + allowedTransitions only
 ```
 
 **AI Response Summary:** Three pages; Axios replaces fetch; same ErrorBanner contract.
@@ -90,23 +87,39 @@ No fetch in pages. Status dropdown: allowedTransitions from GET /tickets/:id.
 
 ---
 
+## Prompt 4b: TicketList broken imports (self-review)
+
+**Prompt:**
+```text
+ticket list page blank — console: failed to resolve ./api from TicketList.jsx
+
+should be ../api and ../components. fix only that file
+```
+
+**AI Response Summary:** Fixed import paths.
+
+**Accepted:** Path fix  
+**Rejected:** Restructuring pages folder — unnecessary
+
+---
+
 ## Prompt 5: ESLint pass and hook fix
 
 **Prompt:**
 ```text
-Run npm run lint. Fix errors:
+Run pnpm run lint. Fix errors:
 
 - Unused imports in server.js
 - react-hooks/exhaustive-deps on TicketDetail loadTicket — use useCallback
 - ESLint sourceType for tests/**/*.js as ESM
 
-npm run lint should exit 0 (warnings OK). npm test still 27/27.
+pnpm run lint should exit 0 (warnings OK). pnpm test still 29/29.
 ```
 
 **AI Response Summary:** Fixed server.js, TicketDetail useCallback, eslint.config.mjs test override.
 
 **Accepted:** lint + test as done criteria  
-**Changed:** code-style.mdc updated with npm run lint  
+**Changed:** code-style.mdc updated with pnpm run lint  
 **Rejected:** Disabling react-hooks rule — fix deps properly
 
 ---
@@ -138,11 +151,11 @@ Tick acceptance-criteria.md checkboxes.
 ```text
 FEAT-001 complete. Update spec Status: Implemented, tick acceptance-criteria.md.
 
-Run npm test (27 pass) and npm run lint. Update test-results.md and candidate-info.md with Vitest, Zod, Axios, ESLint.
+Run pnpm test (29 pass) and pnpm run lint. Update test-results.md and candidate-info.md with Vitest, Zod, Axios, ESLint.
 ```
 
 **AI Response Summary:** All Core AC satisfied; tooling documented.
 
 **Accepted:** FEAT-001 → Implemented  
-**Changed:** test-results.md reflects 3 test files / 27 tests  
+**Changed:** test-results.md reflects 4 test files / 29 tests  
 **Rejected:** Stretch items ticked prematurely

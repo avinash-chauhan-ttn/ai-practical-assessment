@@ -2,61 +2,65 @@
 
 ## Tool
 
-Cursor — **spec-driven development from project start** (workflow ported from prior SDD practice, adapted for this assessment).
+Cursor — spec-driven development from project start, adapted from my usual production SDD practice.
 
-## SDD timeline
+## Timeline
 
-```
-Day 1: SDD bootstrap → requirements → FEAT-001 → acceptance criteria → design docs
-Day 2: /implement backend → integration tests (M2 gate)
-Day 3: /implement frontend → error UX → debugging
-Day 4: /review-state-machine → /code-review → lifecycle docs → pr-description
-```
-
-Prompt evidence: `ai-prompts/README.md` (chronological index)
+| Day | Focus |
+|-----|-------|
+| 1 | SDD bootstrap, FEAT-001, requirements, api-contract, data-model |
+| 2 | Backend + Zod schemas + Vitest integration tests (before UI) |
+| 3 | React + Axios frontend, debug 409 UX, schema/unit tests |
+| 4 | Code review, git commits, doc sync, ErrorBanner tests |
 
 ## Lifecycle Coverage
 
-| Activity | SDD artifact | Prompt history |
-|----------|--------------|----------------|
-| SDD bootstrap | `.cursor/`, `specs/features/FEAT-001` | `ai-prompts/planning.md` P1 |
-| Requirement analysis | `requirements-analysis.md` | `planning.md` P2 |
-| Feature spec | `FEAT-001-support-tickets-core.md` | `planning.md` P3–P6 |
-| Design | `api-contract.md`, `data-model.md`, `test-strategy.md` | `ai-prompts/design.md` |
-| Implementation | `src/backend/`, `src/frontend/` | `ai-prompts/implementation.md` |
-| Testing | `tests/stateMachine.test.js` | `ai-prompts/testing.md` |
-| Debugging | `debugging-notes.md` | `ai-prompts/debugging.md` |
-| Code review | `code-review-notes.md` | `ai-prompts/code-review.md` |
-| Documentation | `tool-workflow.md`, `reflection.md`, etc. | `ai-prompts/documentation.md` |
+| Activity | Artifact | Prompts |
+|----------|----------|---------|
+| SDD setup | `.cursor/`, `specs/FEAT-001` | `ai-prompts/planning.md` |
+| Requirements | `requirements-analysis.md` | planning P2 |
+| Design | `api-contract.md`, `schemas.js` design | `ai-prompts/design.md` |
+| Implement | `src/backend/`, `src/frontend/` | `ai-prompts/implementation.md` |
+| Test | `tests/` (29 tests) | `ai-prompts/testing.md` |
+| Debug | `debugging-notes.md` | `ai-prompts/debugging.md` |
+| Review | `code-review-notes.md` | `ai-prompts/code-review.md` |
+| Document | `reflection.md`, `tool-workflow.md` | `ai-prompts/documentation.md` |
 
 ## Key Decisions I Owned
 
-- **SDD first** — no app code until FEAT-001 Approved
-- SQLite for zero-config local setup
-- Pure `stateMachine.js` + integration tests before status dropdown UI
-- Ported reusable SDD rules; stripped stack-specific references from the source workflow
+- SDD first — no routes until FEAT-001 Approved
+- SQLite for zero-config reviewer setup
+- Zod as DTO source of truth (`schemas.js`)
+- Axios with error interceptor (not raw fetch)
+- Vitest for integration + unit + schema + component tests
+- Integration tests before TicketDetail status dropdown
 - `beforeEach` DB reset after diagnosing flaky tests
+- Six logical git commits for traceable history
 
 ## What AI Got Wrong (corrected)
 
-- Suggested shared test DB without reset → fixed with `closeDb()` + `beforeEach`
-- Accidentally removed `setDb` during refactor → restored
-- Generic ErrorBanner for 409 → updated to show `allowedTransitions`
+| Issue | Fix | Evidence |
+|-------|-----|----------|
+| Shared test DB | `closeDb()` + `beforeEach` re-seed | `debugging-notes.md`, git history |
+| Removed `setDb` | Restored function | debugging-notes Issue 2 |
+| TicketList wrong imports | `../api`, `../components` | code review C2 |
+| 409 UX lost on list | Pass full error to ErrorBanner | `TicketList.jsx` |
+| Stale docs (14 tests) | Synced to 29 tests | this file, pr-description |
 
 ## Responsible AI Practices
 
-- No secrets in repo
-- Every transition validated against `data-model.md` / FEAT-001
-- Rejected Redux, JWT, Prisma as out of Core scope
-- Documented accepted/changed/rejected in each prompt entry
+- No secrets in repo (`.env.example` only)
+- Validated every transition against `data-model.md`
+- Rejected Redux, JWT, Prisma for Core scope
+- Documented accept/change/reject in prompt history
 
-## Traceability chain (reviewer shortcut)
+## Traceability chain
 
 ```
 requirements-analysis.md
   → specs/features/FEAT-001-support-tickets-core.md
-    → api-contract.md + data-model.md
+    → api-contract.md + src/backend/schemas.js (Zod)
       → src/backend/stateMachine.js + routes.js
-        → tests/stateMachine.test.js (14 pass)
+        → tests/ (29 pass: integration, unit, schema, component)
           → acceptance-criteria.md ✓
 ```

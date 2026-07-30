@@ -6,3 +6,7 @@ dist/
 .DS_Store
 *.log
 .cursor/reviews/
+
+# npm not used — pnpm only
+package-lock.json
+npm-shrinkwrap.json

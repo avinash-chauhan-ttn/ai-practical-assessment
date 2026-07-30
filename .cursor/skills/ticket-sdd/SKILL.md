@@ -28,7 +28,7 @@ SDD Progress:
 - [ ] If API feature: confirm API errors matrix in feature spec
 - [ ] Map criteria → files/tests
 - [ ] Implement (no spec drift)
-- [ ] npm test (mandatory for state machine changes)
+- [ ] pnpm test (mandatory for state machine changes)
 - [ ] Tick acceptance checkboxes
 - [ ] Update api-contract.md if endpoints changed
 ```
@@ -60,8 +60,8 @@ SDD Progress:
 ## Step 4 — Verify
 
 ```bash
-npm test
-npm run dev   # manual smoke if UI changed
+pnpm test
+pnpm run dev   # manual smoke if UI changed
 ```
 
 Tick `acceptance-criteria.md` and feature spec checkboxes.

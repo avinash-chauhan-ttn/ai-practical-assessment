@@ -24,7 +24,7 @@ Full template: `.cursor/commands/code-review.md`.
 - **Do not** file blockers for Stretch features not in the changeset.
 - Apply `acceptance-criteria.md` only when changed code implements that feature.
 - Pre-existing gaps → **Out of scope**, not Issues rows.
-- **State machine changes:** always verify `npm test` and alignment with `data-model.md`.
+- **State machine changes:** always verify `pnpm test` and alignment with `data-model.md`.
 
 ## Fetching the diff
 

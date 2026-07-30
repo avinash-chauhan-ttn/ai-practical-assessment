@@ -33,5 +33,5 @@ If `$1` is missing or not a FEAT id, stop and ask (e.g. `FEAT-001` or `001`). No
 - Tick checkboxes in `acceptance-criteria.md` and the feature spec.
 - Update **Components & hierarchy** if UI files changed.
 - Set feature spec `Status` to `Implemented` when complete.
-- Run `npm test`.
+- Run `pnpm test`.
 - Log notable decisions in `ai-prompts/implementation.md` if prompts were used.

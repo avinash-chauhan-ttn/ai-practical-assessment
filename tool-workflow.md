@@ -14,7 +14,7 @@ Cursor — with **spec-driven development (SDD) from day one**, using a reusable
 | 2. Requirements | Problem → FEAT-001 input | `requirements-analysis.md` |
 | 3. Design | Contract + model before routes | `api-contract.md`, `data-model.md`, `test-strategy.md` |
 | 4. Implement | `/implement FEAT-001` only | `src/backend/` → tests → `src/frontend/` |
-| 5. Verify | `/review-state-machine`, `npm test` | `test-results.md` |
+| 5. Verify | `/review-state-machine`, `pnpm test` | `test-results.md` |
 | 6. Review | `/code-review` → `/pr-description` | `.cursor/reviews/`, `pr-description.md` |
 
 Full prompt history with chronological order: **`ai-prompts/README.md`**
@@ -48,7 +48,7 @@ I manually verified transition logic against `data-model.md`.
 ## How I Validate AI-Generated Code
 
 - Cross-check against `api-contract.md` and FEAT-001 API errors matrix
-- `npm test` (14 integration tests)
+- `pnpm test` (14 integration tests)
 - `/review-state-machine` audit
 - Manual 409 UX test in browser
 
@@ -58,7 +58,7 @@ Tests derived from `acceptance-criteria.md` — one integration test per valid/i
 
 ## Debugging
 
-Logged in `debugging-notes.md`: test isolation, `setDb` refactor typo, 409 ErrorBanner parsing. Each fix validated with `npm test` or manual UI check.
+Logged in `debugging-notes.md`: test isolation, `setDb` refactor typo, 409 ErrorBanner parsing. Each fix validated with `pnpm test` or manual UI check.
 
 ## Code Review
 

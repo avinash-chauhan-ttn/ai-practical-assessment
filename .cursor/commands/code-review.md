@@ -24,7 +24,7 @@ Conduct a code review as a Senior Engineer for the **Support Ticket Management S
 - Parameterized SQL only
 
 ### 4. Testing
-- `npm test` passes
+- `pnpm test` passes
 - New transitions have integration tests
 
 ### 5. Documentation
@@ -43,7 +43,7 @@ Conduct a code review as a Senior Engineer for the **Support Ticket Management S
 ## Steps
 
 1. Get diff (`git diff @{upstream}...HEAD` or working tree).
-2. Run `npm test` when feasible.
+2. Run `pnpm test` when feasible.
 3. Write review to `.cursor/reviews/CODE-REVIEW-YYYY-MM-DD-<slug>.md`.
 4. Add short summary to `code-review-notes.md` at repo root.
 5. Reply in chat: verdict + link to review file.
@@ -58,7 +58,7 @@ Conduct a code review as a Senior Engineer for the **Support Ticket Management S
 | **Date** | YYYY-MM-DD |
 | **Reviewer** | Cursor (code-review) |
 | **Scope** | … |
-| **Checks** | `npm test` pass/fail |
+| **Checks** | `pnpm test` pass/fail |
 | **Verdict** | Ship / Ship with follow-ups / Do not ship |
 
 ## Summary

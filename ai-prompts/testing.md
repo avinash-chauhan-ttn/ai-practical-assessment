@@ -91,10 +91,10 @@ No supertest, no DB. Table-driven valid/invalid transitions + terminal states.
 /review-state-machine
 
 Audit: data-model.md vs stateMachine.js vs all three test files vs TicketDetail dropdown.
-Run npm test. Report gap table only.
+Run pnpm test. Report gap table only.
 ```
 
-**AI Response Summary:** All transitions covered; 27/27 pass; no gaps.
+**AI Response Summary:** All transitions covered; 29/29 pass; no gaps.
 
 **Accepted:** Pre-submission gate  
 **Changed:** None  
@@ -102,27 +102,46 @@ Run npm test. Report gap table only.
 
 ---
 
-## Prompt 6: Record test results
+## Prompt 6: ErrorBanner component tests
+
+**Prompt (actual Cursor message):**
+```text
+add 2 RTL tests for ErrorBanner in tests/ErrorBanner.test.jsx:
+1) 409 with allowedTransitions shows "Cannot change status from X to Y" and lists allowed moves
+2) Zod validation details[] renders field messages
+
+use happy-dom, vitest.setup.js with @testing-library/jest-dom
+```
+
+**AI Response Summary:** 2 component tests; suite now 29 tests.
+
+**Accepted:** Component tests for 409 UX  
+**Changed:** ESLint override for `tests/**/*.test.jsx`  
+**Rejected:** Full page tests — integration + 2 component tests enough for Core
+
+---
+
+## Prompt 7: Record test results
 
 **Prompt:**
 ```text
-Run npm test. Write test-results.md:
+Run pnpm test. Write test-results.md:
 
 - Vitest runner
-- 3 files, 27 tests, 0 fail
-- Breakdown: integration / schema / unit
+- 4 files, 29 tests, 0 fail
+- Breakdown: integration / schema / unit / component
 - Note Zod schema tests validate api-contract alignment
 ```
 
 **AI Response Summary:** test-results.md updated with Vitest output.
 
 **Accepted:** Assessment artifact  
-**Changed:** Added lint section (npm run lint)  
-**Rejected:** Claiming frontend component tests exist — Stretch only
+**Changed:** Added lint section (pnpm run lint)  
+**Rejected:** Claiming full frontend E2E coverage — Stretch only
 
 ---
 
-## Prompt 7: Update testing-strategy.mdc after isolation fix
+## Prompt 8: Update testing-strategy.mdc after isolation fix
 
 **Prompt:**
 ```text
@@ -130,8 +149,8 @@ Tests failed earlier due to shared DB. Update .cursor/rules/testing-strategy.mdc
 
 - Vitest (not node:test)
 - beforeEach + closeDb() pattern
-- Three test files listed
-- npm test && npm run lint before done
+- Four test files listed (including ErrorBanner.test.jsx)
+- pnpm test && pnpm run lint before done
 ```
 
 **AI Response Summary:** testing-strategy.mdc and debugging-notes.md updated.

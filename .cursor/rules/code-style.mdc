@@ -37,8 +37,8 @@ alwaysApply: false
 ## Before claiming done
 
 ```bash
-npm test
-npm run lint
+pnpm test
+pnpm run lint
 ```
 
-Manual smoke: `npm run dev` → create ticket, invalid status change, search/filter.
+Manual smoke: `pnpm run dev` → create ticket, invalid status change, search/filter.

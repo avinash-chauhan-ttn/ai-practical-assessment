@@ -31,7 +31,7 @@ This folder documents prompts grouped by lifecycle activity. **Order reflects sp
 | No code before spec | FEAT-001 Draft → review → Approved → `/implement` |
 | Contract → Zod | `api-contract.md` before `schemas.js` before `routes.js` |
 | Tests before status UI | Vitest passes before TicketDetail dropdown |
-| Lint before done | `npm run lint` + `npm test` |
+| Lint before done | `pnpm run lint` + `pnpm test` |
 | Review before PR | `/code-review` → `/pr-description` |
 
 ## Cursor commands used

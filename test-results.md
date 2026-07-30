@@ -5,29 +5,27 @@
 ## Command
 
 ```bash
-npm test
+pnpm test
+pnpm run lint
 ```
 
 ## Results
 
 ```
-Test Files  3 passed (3)
-Tests       27 passed (27)
+Test Files  4 passed (4)
+Tests       29 passed (29)
 
-tests/stateMachine.test.js      — 14 integration (supertest + Vitest)
+tests/stateMachine.test.js      — 14 integration (supertest)
+tests/stateMachine.unit.test.js —  7 unit
 tests/schemas.test.js           —  6 Zod validation
-tests/stateMachine.unit.test.js —  7 state machine unit
+tests/ErrorBanner.test.jsx      —  2 component (RTL)
 ```
+
+Lint: 0 errors, 1 warning (react-refresh on components.jsx)
 
 ## Notes
 
 - All mandatory state-machine integration tests pass
-- Tests use isolated SQLite database (`database/test-tickets.db`) reset before each test
-- **Vitest** runner with **supertest** for HTTP assertions
-- **Zod** schema tests validate API input parsing
-
-## Lint
-
-```bash
-npm run lint   # ESLint — backend, frontend, tests
-```
+- Isolated SQLite per test via `beforeEach` + `closeDb()`
+- Vitest runner with supertest (API) and Testing Library (ErrorBanner)
+- Zod schema tests validate api-contract alignment

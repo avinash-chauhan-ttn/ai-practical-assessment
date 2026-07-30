@@ -91,7 +91,7 @@ src/backend/
 
 Mandatory: `tests/stateMachine.test.js` — all valid/invalid transitions + CRUD/search/filter.
 
-Run: `npm test` (Vitest — integration + unit + Zod schema tests)
+Run: `pnpm test` (Vitest — integration + unit + Zod schema tests)
 
 ## Out of scope (Core)
 

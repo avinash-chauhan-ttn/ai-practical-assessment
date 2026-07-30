@@ -16,7 +16,7 @@ SQLite was chosen for zero-configuration local development. It satisfies the per
 ## Setup
 
 ```bash
-npm run db:setup
+pnpm run db:setup
 ```
 
 Or manually:

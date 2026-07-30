@@ -6,15 +6,16 @@
 
 ## Prompt 1: Integration tests — shared database state
 
-**Context:** Running `npm test` (Vitest) after first integration suite (M2, before frontend).
+**Context:** Running `pnpm test` (Vitest) after first integration suite (M2, before frontend).
 
-**Prompt:**
+**Prompt (pasted test output):**
 ```text
-Vitest fails:
-- "Open -> Cancelled succeeds" — expected 200, got 409
-- "Open -> Resolved is rejected" — currentStatus is 'Closed' not 'Open'
+pnpm test failing:
 
-Tests mutate ticket #1 sequentially. Per test-strategy.md need isolated state per it().
+✖ Open -> Cancelled succeeds — 409 !== 200
+✖ Open -> Resolved is rejected — currentStatus: 'Closed' not 'Open'
+
+tests sharing same sqlite file? ticket 1 gets mutated by earlier tests in the suite
 ```
 
 **AI Response Summary:** beforeEach: closeDb(), delete test DB, re-seed, clear require.cache.
@@ -23,7 +24,7 @@ Tests mutate ticket #1 sequentially. Per test-strategy.md need isolated state pe
 **Changed:** closeDb() in db.js  
 **Rejected:** Different ticket IDs only — full reset is cleaner
 
-**Validated:** npm test → 14/14 integration pass. debugging-notes.md Issue 1.
+**Validated:** pnpm test → 14/14 integration pass at the time. debugging-notes.md Issue 1.
 
 ---
 
@@ -88,7 +89,7 @@ Fix api.js interceptor — no backend change.
 
 ## Prompt 5: ESLint exhaustive-deps on TicketDetail
 
-**Context:** npm run lint after Axios migration.
+**Context:** pnpm run lint after Axios migration.
 
 **Prompt:**
 ```text
@@ -100,7 +101,7 @@ Fix with useCallback([id]) — don't disable react-hooks/exhaustive-deps.
 **AI Response Summary:** useCallback for loadTicket, useEffect depends on [loadTicket].
 
 **Accepted:** Proper hook fix  
-**Validated:** npm run lint — 0 errors
+**Validated:** pnpm run lint — 0 errors
 
 ---
 

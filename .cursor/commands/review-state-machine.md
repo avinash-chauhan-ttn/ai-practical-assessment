@@ -42,4 +42,4 @@ Then list **gaps** as bullet points with file paths.
 
 If gaps found, suggest which files to update (do not auto-fix unless asked).
 
-Run `npm test` and report pass/fail count.
+Run `pnpm test` and report pass/fail count.

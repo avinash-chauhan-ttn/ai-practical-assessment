@@ -5,23 +5,22 @@ AI Capability Exercise — Core implementation with React frontend, Express API,
 ## Prerequisites
 
 - Node.js 22+ (uses built-in `node:sqlite`)
-- npm
+- pnpm 9+ (`corepack enable` or `pnpm install -g pnpm`)
 
 ## Quick Start
 
 ```bash
-# Install dependencies
-npm install
-cd src/frontend && npm install && cd ../..
+# Install dependencies (root workspace + frontend)
+pnpm install
 
 # Copy environment config
 cp .env.example .env
 
 # Initialize database
-npm run db:setup
+pnpm run db:setup
 
 # Start backend (port 3001) and frontend (port 5173)
-npm run dev
+pnpm run dev
 ```
 
 Open http://localhost:5173
@@ -29,14 +28,14 @@ Open http://localhost:5173
 ## Run Tests
 
 ```bash
-npm test
+pnpm test
 ```
 
-27 tests: 14 integration (API), 6 Zod schema, 7 state machine unit.
+29 tests: 14 integration, 6 Zod schema, 7 unit, 2 ErrorBanner component.
 
 ```bash
-npm run lint
-npm run lint:fix
+pnpm run lint
+pnpm run lint:fix
 ```
 
 ## Project Structure
@@ -81,7 +80,7 @@ See [api-contract.md](./api-contract.md) for full endpoint documentation.
 
 ## Database
 
-SQLite database at `database/tickets.db` (created by `npm run db:setup`).
+SQLite database at `database/tickets.db` (created by `pnpm run db:setup`).
 
 See [database/setup-notes.md](./database/setup-notes.md) for details.
 
@@ -112,11 +111,11 @@ See `tool-specific/cursor-workflow/cursor-rules-or-instructions.md` for the full
 
 | Command | Description |
 |---------|-------------|
-| `npm run db:setup` | Create and seed database |
-| `npm run dev` | Start API + frontend |
-| `npm run dev:backend` | API only |
-| `npm run dev:frontend` | Frontend only |
-| `npm test` | Run all Vitest tests |
-| `npm run test:watch` | Vitest watch mode |
-| `npm run lint` | ESLint (backend + frontend) |
-| `npm run lint:fix` | ESLint with auto-fix |
+| `pnpm run db:setup` | Create and seed database |
+| `pnpm run dev` | Start API + frontend |
+| `pnpm run dev:backend` | API only |
+| `pnpm run dev:frontend` | Frontend only |
+| `pnpm test` | Run all Vitest tests |
+| `pnpm run test:watch` | Vitest watch mode |
+| `pnpm run lint` | ESLint (backend + frontend) |
+| `pnpm run lint:fix` | ESLint with auto-fix |

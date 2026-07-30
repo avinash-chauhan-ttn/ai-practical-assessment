@@ -19,7 +19,7 @@ export default function TicketList() {
       api
         .getTickets({ search: search || undefined, status: status || undefined })
         .then(setTickets)
-        .catch((e) => setError(e.message))
+        .catch((e) => setError(e))
         .finally(() => setLoading(false));
     }, 300);
     return () => clearTimeout(timer);

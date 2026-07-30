@@ -4,7 +4,7 @@ Name: Avinash Chauhan / Role: Software Engineer / Primary Technology Stack: Reac
 
 Primary AI Tool Used: Cursor / Project Option Selected: Support Ticket Management System
 
-Assessment Start Date: 2026-07-30 / Submission Date: _TBD_
+Assessment Start Date: 2026-07-23 / Submission Date: 2026-07-30
 
 ## Project Summary
 
@@ -19,15 +19,15 @@ A full-stack Support Ticket Management System with React frontend, Express API, 
 - **React + Vite** — frontend SPA
 - **Axios** — API client
 - **Vitest + supertest** — unit and integration tests
-- **ESLint** — linting (backend + frontend)
+- **pnpm** — package manager (workspace monorepo, strict install policy)
 
 ## Setup Summary
 
 ```bash
-npm install
-cd src/frontend && npm install && cd ../..
-npm run db:setup
-npm run dev          # starts API (3001) and frontend (5173)
-npm test             # Vitest (27 tests)
-npm run lint         # ESLint
+pnpm install
+
+pnpm run db:setup
+pnpm run dev          # starts API (3001) and frontend (5173)
+pnpm test             # Vitest (29 tests)
+pnpm run lint         # ESLint
 ```

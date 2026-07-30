@@ -11,7 +11,7 @@ alwaysApply: false
 ## Project shape
 
 - **Monorepo:** Express API (CommonJS) + React SPA (ESM via Vite).
-- **Package manager:** npm only.
+- **Package manager:** pnpm only (workspace monorepo — run `pnpm install` at repo root).
 - **Database:** SQLite via Node built-in `node:sqlite`.
 
 ## Layer map

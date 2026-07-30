@@ -6,24 +6,23 @@
 
 ## Prompt 1: Bootstrap SDD workflow (before any code)
 
-**Prompt:**
+**Prompt (actual Cursor message):**
 ```text
-I'm starting the Support Ticket Management assessment. I want spec-driven development from day one — same pattern I use on production projects with a spec-first workflow.
+starting the support ticket assessment today. want SDD from day 1 like I do on other projects.
 
-Before writing code:
-1. Adapt our spec-driven-workflow into this repo (.cursor/rules, commands, skill)
-2. Map assessment artifacts (requirements-analysis.md, acceptance-criteria.md, api-contract.md) to an SDD layout
-3. Create specs/features/FEAT-001-support-tickets-core.md as the implementation entry point
+before any code:
+- set up .cursor/rules + /implement command
+- FEAT-001 spec linking to acceptance-criteria.md and api-contract.md
+- stack: express, sqlite, react vite, zod, axios, vitest
 
-Stack: React + Vite, Express, SQLite, **Zod** (validation), **Axios** (frontend HTTP), **Vitest** + supertest (tests), **ESLint** (lint). No auth for Core.
-Do not scaffold the app yet — specs first.
+don't scaffold the app yet — specs first pls
 ```
 
-**AI Response Summary:** Proposed `.cursor/rules/spec-driven-workflow.mdc`, `ticket-sdd` skill, `/implement` and `/review-state-machine` commands, and `FEAT-001` skeleton linking root assessment docs. Mapped the "spec before code" gate to this repo.
+**AI Response Summary:** Proposed spec-driven-workflow.mdc, ticket-sdd skill, FEAT-001 skeleton.
 
-**Accepted:** SDD folder structure, alwaysApply spec-driven-workflow rule, FEAT-001 as single Core spec  
-**Changed:** Used assessment root `*.md` files as linked sources of truth instead of duplicating into `specs/api/endpoints/`  
-**Rejected:** Copying unrelated project FEAT paths or stack choices (pnpm, TanStack Query) that don't fit this repo
+**Accepted:** SDD folder structure, FEAT-001 as implementation entry point  
+**Changed:** Mapped to assessment root docs instead of nested specs/api/endpoints/  
+**Rejected:** AI suggested starting with `pnpm create vite` immediately — I said no, specs first
 
 ---
 

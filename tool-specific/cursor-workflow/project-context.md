@@ -39,5 +39,5 @@ Invalid transitions → HTTP 409 with `allowedTransitions`.
 ## Conventions
 
 - API base: `/api` — backend port 3001, frontend 5173
-- `npm test` before claiming done on state machine changes
+- `pnpm test` before claiming done on state machine changes
 - No auth for Core unless Stretch

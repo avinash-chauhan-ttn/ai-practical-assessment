@@ -84,7 +84,7 @@ Write reflection.md and final-ai-usage-summary.md:
 - What I built
 - How AI helped across SDD lifecycle (spec-first, not code-first)
 - What AI got wrong (test isolation, setDb typo)
-### How I validated (npm test, /review-state-machine, manual 409 UX, npm run lint)
+### How I validated (pnpm test, /review-state-machine, manual 409 UX, pnpm run lint)
 - Reusable workflow: SDD + Zod + Vitest + Axios + ESLint
 
 Write in first person ready for me to personalize tone slightly before submission.
@@ -106,7 +106,7 @@ Write in first person ready for me to personalize tone slightly before submissio
 
 Generate pr-description.md from git diff + latest CODE-REVIEW in .cursor/reviews/.
 
-Include: Testing (Vitest 27/27 — integration, Zod schema, unit), lint (ESLint), stack (Zod, Axios).
+Include: Testing (Vitest 29/29 — integration, Zod schema, unit, ErrorBanner component), lint (ESLint), stack (Zod, Axios).
 ```
 
 **AI Response Summary:** Full pr-description.md aligned with review verdict and FEAT-001 scope.

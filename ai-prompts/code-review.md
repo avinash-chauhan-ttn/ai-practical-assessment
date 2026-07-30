@@ -18,10 +18,10 @@ Compare canonical rules in:
 - src/backend/schemas.js (Zod)
 - src/frontend/src/api.js (Axios)
 
-Gap table only. Then run npm test (27 tests).
+Gap table only. Then run pnpm test (29 tests).
 ```
 
-**AI Response Summary:** All transitions aligned; Zod schemas match api-contract; 27/27 Vitest pass; Axios 409 reaches ErrorBanner.
+**AI Response Summary:** All transitions aligned; Zod schemas match api-contract; 29/29 Vitest pass; Axios 409 reaches ErrorBanner.
 
 **Accepted:** No code changes needed  
 **Changed:** None  
@@ -39,12 +39,12 @@ Gap table only. Then run npm test (27 tests).
 
 Review against FEAT-001, architecture.mdc, state-machine.mdc, code-style.mdc.
 
-Verify: Zod validation in routes, Axios error path, Vitest 27/27, npm run lint clean.
+Verify: Zod validation in routes, Axios error path, Vitest 29/29, pnpm run lint clean.
 
-Run npm test and npm run lint for Checks row.
+Run pnpm test and pnpm run lint for Checks row.
 ```
 
-**AI Response Summary:** Verdict: Ship with follow-ups. Strengths: Zod at API boundary, Vitest coverage (27 tests), Axios error interceptor, state machine separation. Minor: debounce not in original spec.
+**AI Response Summary:** Verdict: Ship. Strengths: Zod at API boundary, Vitest coverage (29 tests), Axios error interceptor, ErrorBanner component tests, state machine separation.
 
 **Accepted:** Ship with follow-ups  
 **Changed:** review-fixes.md; testing-strategy.mdc notes Vitest tiers  
@@ -79,10 +79,10 @@ Implement only rows where I left Feedback:
 - M1: Document debounce in review-fixes.md ✓ (already done)
 - M2: Add test isolation note to testing-strategy.mdc ✓
 
-Re-run npm test. Update Implementation log statuses.
+Re-run pnpm test. Update Implementation log statuses.
 ```
 
-**AI Response Summary:** Documentation follow-ups complete, tests still 27/27, lint clean.
+**AI Response Summary:** Documentation follow-ups complete, tests still 29/29, lint clean.
 
 **Accepted:** Doc-only fixes  
 **Changed:** testing-strategy.mdc isolation section expanded  

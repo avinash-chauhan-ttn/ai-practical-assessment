@@ -137,7 +137,7 @@ Add eslint.config.mjs (flat config) for:
 - src/frontend/src/**/*.{js,jsx} (React + hooks)
 - tests/**/*.js (ESM)
 
-Update .cursor/rules/code-style.mdc: run npm test && npm run lint before claiming done.
+Update .cursor/rules/code-style.mdc: run pnpm test && pnpm run lint before claiming done.
 ```
 
 **AI Response Summary:** ESLint 9 flat config with react, react-hooks, react-refresh plugins.

@@ -49,7 +49,7 @@ For Core, start with `specs/features/FEAT-001-support-tickets-core.md`.
 - Tick checkboxes in `acceptance-criteria.md` and the feature spec.
 - Update **Components & hierarchy** with actual file paths if UI changed.
 - Set feature spec `Status` to `Implemented` when complete.
-- Run `npm test` before finishing.
+- Run `pnpm test` before finishing.
 - Update `api-contract.md` if endpoints changed.
 - Note debugging/review learnings in `debugging-notes.md` / `code-review-notes.md` when relevant.
 

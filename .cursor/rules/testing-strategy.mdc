@@ -1,6 +1,6 @@
 ---
 description: Integration test patterns for the Support Ticket API and state machine.
-globs: tests/**/*.js
+globs: tests/**/*
 alwaysApply: false
 ---
 
@@ -11,6 +11,7 @@ alwaysApply: false
 - **Runner:** Vitest
 - **HTTP:** supertest against Express app (`src/backend/server.js`)
 - **Unit tests:** `stateMachine.js`, Zod `schemas.js`
+- **Component tests:** React Testing Library + happy-dom (`tests/ErrorBanner.test.jsx`)
 - **Database:** isolated SQLite file per test run — reset in `beforeEach`
 
 ## Where tests live
@@ -20,13 +21,14 @@ alwaysApply: false
 | State machine + API | `tests/stateMachine.test.js` |
 | Zod schemas | `tests/schemas.test.js` |
 | State machine (unit) | `tests/stateMachine.unit.test.js` |
+| ErrorBanner (409 UX) | `tests/ErrorBanner.test.jsx` |
 
 ## Commands
 
 ```bash
-npm test                    # vitest run (all tests)
-npm run test:watch          # vitest watch mode
-npm run lint                # ESLint
+pnpm test                    # vitest run (all tests)
+pnpm run test:watch          # vitest watch mode
+pnpm run lint                # ESLint
 ```
 
 ## Mandatory coverage (Core)

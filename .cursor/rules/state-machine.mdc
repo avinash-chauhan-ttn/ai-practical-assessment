@@ -39,4 +39,4 @@ Every new or changed transition must have:
 - One integration test proving success (200)
 - One integration test proving rejection (409) for each invalid path you care about
 
-Run: `npm test`
+Run: `pnpm test`

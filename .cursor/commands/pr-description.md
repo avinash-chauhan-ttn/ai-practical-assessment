@@ -17,7 +17,7 @@ Generate a paste-ready PR title and description. Also write the result to `pr-de
    ERROR: No code review report found. Run `/code-review` first.
    ```
 3. Use the most recent review file (or match `$1` slug if provided).
-4. Review must include **Scope**, **Checks** (with `npm test` result), and **Verdict**.
+4. Review must include **Scope**, **Checks** (with `pnpm test` result), and **Verdict**.
 
 ## Gather context
 
@@ -46,7 +46,7 @@ git log --oneline <base>...HEAD | head -10
 - …
 
 ## Testing Done
-- npm test: pass/fail
+- pnpm test: pass/fail
 - Manual: …
 
 ## AI Usage Summary

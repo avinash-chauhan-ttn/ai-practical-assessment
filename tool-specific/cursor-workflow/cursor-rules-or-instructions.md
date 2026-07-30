@@ -7,7 +7,7 @@ This folder documents the Cursor rules and SDD workflow used for this assessment
 | Source pattern | What we kept | What we changed |
 |----------------|--------------|-----------------|
 | `spec-driven-workflow.mdc` | Spec before code, API errors matrix, acceptance → tests | Mapped to root `*.md` artifacts + `specs/features/FEAT-001` |
-| `/implement` command | Implement-from-spec flow | Points at `FEAT-001`, uses `npm test` |
+| `/implement` command | Implement-from-spec flow | Points at `FEAT-001`, uses `pnpm test` |
 | `/code-review` | Diff-scoped review, persisted report | Simplified; also updates `code-review-notes.md` |
 | SDD skill checklist | Step-by-step workflow | `ticket-sdd` skill for this stack |
 | — | — | Added `/review-state-machine` for signature business rule |
