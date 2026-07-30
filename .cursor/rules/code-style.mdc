@@ -1,0 +1,44 @@
+---
+description: JavaScript conventions for backend and frontend in this repo.
+globs: src/**/*.{js,jsx}
+alwaysApply: false
+---
+
+# Code Style
+
+## Backend (`src/backend/`)
+
+- **CommonJS:** `require` / `module.exports`
+- **Validation:** Zod schemas in `schemas.js` — DTO source of truth
+- **2-space** indent, single quotes, semicolons
+- Pure functions in `stateMachine.js` and `validation.js` — no side effects
+- Return structured errors: `{ error: string, details?: Array<{field, message}> }`
+- No `console.log` in production paths — `console.error` for server errors only
+
+## Frontend (`src/frontend/src/`)
+
+- **ESM:** `import` / `export`
+- React 19 — no need to import React for JSX
+- Functional components only
+- CSS in `index.css` with CSS variables — no CSS-in-JS for Core
+- API calls only through `api.js` (Axios)
+- Parse API errors in `ErrorBanner` — show transition errors with `allowedTransitions`
+
+## Imports
+
+- Backend: relative paths within `src/backend/`
+- Frontend: relative paths within `src/frontend/src/`
+
+## Comments
+
+- Explain **why** (business rules, non-obvious constraints), not what.
+- Reference specs: `specs/features/FEAT-001-*.md`, `api-contract.md`
+
+## Before claiming done
+
+```bash
+npm test
+npm run lint
+```
+
+Manual smoke: `npm run dev` → create ticket, invalid status change, search/filter.

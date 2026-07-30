@@ -1,0 +1,57 @@
+---
+description: Project layout and where new code belongs. Use before adding or moving files.
+globs: src/**/*
+alwaysApply: false
+---
+
+# Architecture & Placement
+
+**Specs:** `specs/features/FEAT-001-support-tickets-core.md` · `api-contract.md` · `data-model.md`
+
+## Project shape
+
+- **Monorepo:** Express API (CommonJS) + React SPA (ESM via Vite).
+- **Package manager:** npm only.
+- **Database:** SQLite via Node built-in `node:sqlite`.
+
+## Layer map
+
+| Layer | Path | Responsibility |
+|-------|------|----------------|
+| API server | `src/backend/server.js` | Express bootstrap, CORS, JSON |
+| Routes | `src/backend/routes.js` | HTTP handlers, status codes |
+| State machine | `src/backend/stateMachine.js` | Pure transition rules — **no HTTP, no DB** |
+| Validation | `src/backend/schemas.js` (Zod), `validation.js` | Input parsing — `{ field, message }[]` |
+| Database | `src/backend/db.js` | SQLite queries only |
+| Frontend entry | `src/frontend/src/main.jsx`, `App.jsx` | Router, layout |
+| Pages | `src/frontend/src/pages/` | TicketList, CreateTicket, TicketDetail |
+| Shared UI | `src/frontend/src/components.jsx` | Badges, ErrorBanner |
+| API client | `src/frontend/src/api.js` | Axios client, error parsing |
+| Tests | `tests/` | Vitest + supertest; unit tests for state machine & Zod |
+| Database files | `database/` | schema.sql, seed-data.sql, setup.js |
+
+**Do not create** unnecessary layers (`services/`, `repositories/`, Redux stores) for Core.
+
+## Dependency flow
+
+- Frontend → `api.js` → backend REST only (no direct DB access from frontend)
+- `routes.js` → `validation.js`, `stateMachine.js`, `db.js`
+- `stateMachine.js` and `validation.js` must not import `db.js` or Express
+
+## React UI — keep it minimal
+
+Before adding a new component file:
+
+1. **No bloat** — inline JSX when markup is used once.
+2. **No state soup** — combine related `useState` or extract a small hook if >3 hooks in one page.
+3. **DRY at 3+** — extract shared UI only when repeated three or more times.
+4. **Reuse first** — check `components.jsx` and existing pages before new files.
+
+Record new components in the feature spec's **Components & hierarchy** section.
+
+## Wrong placement (reject)
+
+- SQL queries in `routes.js` — use `db.js`
+- Transition logic in `routes.js` inline — use `stateMachine.js`
+- `fetch` calls in page components — use `api.js` (Axios)
+- ORM / Prisma — keep raw SQL for transparency in this exercise

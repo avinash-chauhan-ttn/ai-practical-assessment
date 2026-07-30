@@ -1,0 +1,57 @@
+---
+description: Integration test patterns for the Support Ticket API and state machine.
+globs: tests/**/*.js
+alwaysApply: false
+---
+
+# Testing Strategy
+
+## Stack
+
+- **Runner:** Vitest
+- **HTTP:** supertest against Express app (`src/backend/server.js`)
+- **Unit tests:** `stateMachine.js`, Zod `schemas.js`
+- **Database:** isolated SQLite file per test run — reset in `beforeEach`
+
+## Where tests live
+
+| Code | Tests |
+|------|-------|
+| State machine + API | `tests/stateMachine.test.js` |
+| Zod schemas | `tests/schemas.test.js` |
+| State machine (unit) | `tests/stateMachine.unit.test.js` |
+
+## Commands
+
+```bash
+npm test                    # vitest run (all tests)
+npm run test:watch          # vitest watch mode
+npm run lint                # ESLint
+```
+
+## Mandatory coverage (Core)
+
+| Area | Tests |
+|------|-------|
+| Valid transitions | Open→In Progress, In Progress→Resolved, Resolved→Closed, Open→Cancelled, In Progress→Cancelled |
+| Invalid transitions | At least Open→Resolved, Open→Closed, Resolved→In Progress, Closed→Open, Cancelled→In Progress |
+| CRUD | Create happy path, create validation failure |
+| Search/filter | Keyword search, status filter |
+
+## Test isolation
+
+- Use `DATABASE_PATH` env pointing to `database/test-tickets.db`
+- `beforeEach`: close DB connection, delete file, re-run schema+seed, clear require cache
+- Never run tests against `database/tickets.db` (dev data)
+
+## Quality bar
+
+- Every acceptance criterion for state machine maps to at least one test
+- Assert **status code** and **response body** for 409 cases (`allowedTransitions`)
+- No empty `it()` blocks or `test.todo` in committed code
+
+## What not to do
+
+- Skip backend tests and rely on manual testing only
+- Test state machine only in frontend
+- Use Jest — project uses **Vitest**

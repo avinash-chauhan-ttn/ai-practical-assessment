@@ -1,0 +1,53 @@
+---
+alwaysApply: true
+---
+
+## Review output (required)
+
+When conducting a code review (`/code-review` or explicit review request):
+
+1. **Write** the full review to `.cursor/reviews/CODE-REVIEW-YYYY-MM-DD-<short-slug>.md` (local only — not committed).
+2. **Also update** `code-review-notes.md` at repo root with a short summary (assessment artifact).
+3. **Use a review model** different from the implementation model; record it in the **Reviewer** field.
+4. **Include a Feedback column** on every issues table (empty — for the user to fill in).
+5. **Use stable row IDs** (`C1`, `M1`, `N1`, `T1`, …).
+6. **Include** a **React architecture** section when the diff touches React/UI — otherwise `N/A — no React/UI changes in this diff.`
+7. **Reply in chat** briefly with verdict + link to the file.
+
+When implementing review follow-ups: read the review file, act on rows with non-empty **Feedback**, update **Implementation log**.
+
+Full template: `.cursor/commands/code-review.md`.
+
+## Scope (mandatory)
+
+- Review **only what the diff changes**.
+- **Do not** file blockers for Stretch features not in the changeset.
+- Apply `acceptance-criteria.md` only when changed code implements that feature.
+- Pre-existing gaps → **Out of scope**, not Issues rows.
+- **State machine changes:** always verify `npm test` and alignment with `data-model.md`.
+
+## Fetching the diff
+
+- `git diff @{upstream}...HEAD` or merge-base with `main`/`master`
+- Uncommitted: `git diff` and note in Scope
+- DO NOT read `.env` — only note if it changed
+
+## Review checklist (this project)
+
+### Critical
+- Invalid status transitions allowed (bypassing `stateMachine.js`)
+- Frontend-only validation without backend enforcement
+- Secrets in repo (`.env`, API keys)
+- SQL injection (use parameterized queries in `db.js`)
+- Missing tests for new/changed transitions
+
+### Warnings
+- Validation gaps on PATCH/POST
+- Generic error messages where 409 should include `allowedTransitions`
+- New API endpoints not documented in `api-contract.md`
+- Acceptance criteria not ticked after implementation
+
+### Suggestions
+- Extract repeated validation
+- Frontend component bloat
+- README/setup drift

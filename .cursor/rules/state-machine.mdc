@@ -1,0 +1,42 @@
+---
+description: Ticket status state machine — the signature business rule. Enforce server-side always.
+globs: src/backend/**/*.{js},tests/**/*.js
+alwaysApply: false
+---
+
+# Status State Machine
+
+## Allowed transitions
+
+```
+Open         → In Progress, Cancelled
+In Progress  → Resolved, Cancelled
+Resolved     → Closed
+Closed       → (terminal — no outgoing transitions)
+Cancelled    → (terminal — no outgoing transitions)
+```
+
+## Rules
+
+1. **Single source of truth:** `src/backend/stateMachine.js` — `canTransition()`, `getAllowedTransitions()`.
+2. **Enforce on PATCH** in `src/backend/routes.js` before any DB update.
+3. **Invalid transition** → HTTP **409** with body:
+   ```json
+   {
+     "error": "Invalid status transition",
+     "currentStatus": "Open",
+     "requestedStatus": "Closed",
+     "allowedTransitions": ["In Progress", "Cancelled"]
+   }
+   ```
+4. **Same status** (no-op) is allowed — `canTransition(from, from)` returns true.
+5. **Frontend** may limit the status dropdown to `allowedTransitions` from GET detail — but backend must still reject invalid PATCH.
+6. **Never** add transitions without updating: `stateMachine.js`, `data-model.md`, `api-contract.md`, `tests/stateMachine.test.js`, and `specs/features/FEAT-001-support-tickets-core.md`.
+
+## Tests required
+
+Every new or changed transition must have:
+- One integration test proving success (200)
+- One integration test proving rejection (409) for each invalid path you care about
+
+Run: `npm test`

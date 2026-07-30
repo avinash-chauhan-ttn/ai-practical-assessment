@@ -1,0 +1,66 @@
+---
+description: Spec-driven development workflow for the Support Ticket Management System. Read before implementing any feature.
+alwaysApply: true
+---
+
+# Spec-Driven Workflow
+
+The spec is the source of truth. Code is derived from specs, not the other way around.
+
+**Adapted from:** A reusable spec-driven development skill pattern — simplified for this assessment repo.
+
+## Source of truth
+
+1. `specs/features/FEAT-XXX-*.md` — feature flow, acceptance criteria, **API error UX**
+2. `api-contract.md` — HTTP contract (endpoints, validation, error responses)
+3. `data-model.md` — entities and status state machine
+4. `acceptance-criteria.md` — Core checklist (tick when satisfied)
+
+For Core, start with `specs/features/FEAT-001-support-tickets-core.md`.
+
+## When creating or updating a feature spec
+
+1. Put drafts in `specs/features/FEAT-XXX-short-name.md`.
+2. Include: Problem, User stories, Acceptance criteria, API errors matrix (if API calls), Components & hierarchy (if UI).
+3. **API errors matrix (required when the feature calls the API)** — for each endpoint, document server status codes and client UX (banner, field errors, retry).
+4. Link root artifacts (`requirements-analysis.md`, `api-contract.md`, etc.) — do not duplicate unless the feature adds new scope.
+5. For status changes, always reference the state machine in `data-model.md` and `src/backend/stateMachine.js`.
+
+## Before implementing
+
+1. Locate the spec in `specs/features/FEAT-XXX-*.md`.
+2. If no spec exists, **do not start coding** — ask the user to create one (or run planning prompts first).
+3. Read `api-contract.md` and align handlers in `src/backend/routes.js`.
+4. Confirm the API errors matrix is complete for touched endpoints.
+5. For UI work, read the spec's **Components & hierarchy** section.
+6. Confirm spec `Status` — ask before implementing `Draft` / `In Review` specs.
+
+## While implementing
+
+- Implement **only** what acceptance criteria describe (including each documented API error case).
+- **State machine is sacred** — enforce transitions in `stateMachine.js` + `routes.js`; never rely on frontend-only checks.
+- If you discover a gap, stop and ask — update the spec, then continue.
+- Write tests in `tests/` that map to acceptance criteria — state-machine changes **must** include integration tests.
+- Follow `.cursor/rules/architecture.mdc`, `.cursor/rules/code-style.mdc`, `.cursor/rules/state-machine.mdc`, `.cursor/rules/testing-strategy.mdc`.
+- **UI:** Apply minimal React checks in `architecture.mdc` (no bloat, no state soup, DRY at 3+, reuse).
+
+## After implementing
+
+- Tick checkboxes in `acceptance-criteria.md` and the feature spec.
+- Update **Components & hierarchy** with actual file paths if UI changed.
+- Set feature spec `Status` to `Implemented` when complete.
+- Run `npm test` before finishing.
+- Update `api-contract.md` if endpoints changed.
+- Note debugging/review learnings in `debugging-notes.md` / `code-review-notes.md` when relevant.
+
+## When requirements change
+
+- Update the spec and `api-contract.md` first.
+- Then align code and tests.
+
+## Prompts that work
+
+- "Implement FEAT-001 exactly as defined in `specs/features/FEAT-001-support-tickets-core.md`. Ask before adding anything not in the spec."
+- Or run `/implement FEAT-001` in Cursor.
+- "Review `src/backend/routes.js` against the state machine in `data-model.md` and list gaps."
+- Or run `/review-state-machine`.
