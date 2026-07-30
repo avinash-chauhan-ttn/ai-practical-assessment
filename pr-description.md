@@ -18,7 +18,7 @@ Core Support Ticket Management System: React + Express + SQLite, Zod validation,
 - `src/backend/` — Express, `node:sqlite`, `schemas.js` (Zod), `stateMachine.js`
 - `src/frontend/` — React + Vite, Axios `api.js`, three pages
 - `database/` — schema, seed, setup script
-- `tests/` — 29 Vitest tests (integration, unit, schema, component)
+- `tests/` — 33 Vitest tests (integration, unit, schema, component)
 - `eslint.config.mjs` — ESLint for backend, frontend, tests
 - `.cursor/` — SDD rules, commands, prompt history
 
@@ -31,15 +31,15 @@ Core Support Ticket Management System: React + Express + SQLite, Zod validation,
 ## Testing Done
 
 ```bash
-pnpm test   # 29/29 pass
+pnpm test   # 33/33 pass
 pnpm run lint   # 0 errors
 ```
 
 | Suite | File | Tests |
 |-------|------|-------|
-| Integration | `stateMachine.test.js` | 14 |
+| Integration | `stateMachine.test.js` | 17 |
 | Unit | `stateMachine.unit.test.js` | 7 |
-| Zod schema | `schemas.test.js` | 6 |
+| Zod schema | `schemas.test.js` | 7 |
 | Component | `ErrorBanner.test.jsx` | 2 |
 
 Manual walkthrough: see `docs/demo-walkthrough.md`
@@ -54,7 +54,7 @@ Cursor with spec-driven workflow: FEAT-001 and api-contract before code, `/imple
 
 **Documented walkthrough:** [docs/demo-walkthrough.md](docs/demo-walkthrough.md)
 
-**Screenshots** (capture and add to `docs/screenshots/`):
+**Screenshots** (in `docs/screenshots/`):
 
 | File | What to show |
 |------|----------------|

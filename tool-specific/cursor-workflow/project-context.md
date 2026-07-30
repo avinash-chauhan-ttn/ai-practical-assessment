@@ -9,7 +9,7 @@ Support Ticket Management System — AI Capability Exercise (Core)
 - **Frontend:** React 19 + Vite (ESM), React Router
 - **Backend:** Node.js 22 + Express (CommonJS)
 - **Database:** SQLite via `node:sqlite`
-- **Tests:** Node test runner + supertest
+- **Tests:** Vitest + supertest (integration), Testing Library (component)
 
 ## SDD workflow
 

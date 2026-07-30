@@ -23,8 +23,3 @@ export function ErrorBanner({ error }) {
 
   return <div className="error-banner" role="alert">{message}</div>;
 }
-
-export function formatDate(iso) {
-  if (!iso) return '';
-  return new Date(iso).toLocaleString();
-}

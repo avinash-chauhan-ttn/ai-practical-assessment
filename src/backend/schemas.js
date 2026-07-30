@@ -1,6 +1,7 @@
 const { z } = require('zod');
 
 const prioritySchema = z.enum(['low', 'medium', 'high', 'critical']);
+const statusSchema = z.enum(['Open', 'In Progress', 'Resolved', 'Closed', 'Cancelled']);
 const userIdSchema = z.coerce.number().int().positive();
 
 const createTicketSchema = z.object({
@@ -17,7 +18,7 @@ const updateTicketSchema = z
     description: z.string().trim().min(1, 'Description cannot be empty'),
     priority: prioritySchema,
     assignedTo: userIdSchema.nullable(),
-    status: z.string(),
+    status: statusSchema,
   })
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
@@ -46,6 +47,7 @@ function parseSchema(schema, data) {
 
 module.exports = {
   prioritySchema,
+  statusSchema,
   createTicketSchema,
   updateTicketSchema,
   createCommentSchema,

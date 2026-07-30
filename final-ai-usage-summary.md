@@ -21,7 +21,7 @@ Cursor — spec-driven development from project start, adapted from my usual pro
 | Requirements | `requirements-analysis.md` | planning P2 |
 | Design | `api-contract.md`, `schemas.js` design | `ai-prompts/design.md` |
 | Implement | `src/backend/`, `src/frontend/` | `ai-prompts/implementation.md` |
-| Test | `tests/` (29 tests) | `ai-prompts/testing.md` |
+| Test | `tests/` (33 tests) | `ai-prompts/testing.md` |
 | Debug | `debugging-notes.md` | `ai-prompts/debugging.md` |
 | Review | `code-review-notes.md` | `ai-prompts/code-review.md` |
 | Document | `reflection.md`, `tool-workflow.md` | `ai-prompts/documentation.md` |
@@ -61,6 +61,6 @@ requirements-analysis.md
   → specs/features/FEAT-001-support-tickets-core.md
     → api-contract.md + src/backend/schemas.js (Zod)
       → src/backend/stateMachine.js + routes.js
-        → tests/ (29 pass: integration, unit, schema, component)
+        → tests/ (33 pass: integration, unit, schema, component)
           → acceptance-criteria.md ✓
 ```

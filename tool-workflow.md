@@ -48,13 +48,13 @@ I manually verified transition logic against `data-model.md`.
 ## How I Validate AI-Generated Code
 
 - Cross-check against `api-contract.md` and FEAT-001 API errors matrix
-- `pnpm test` (14 integration tests)
+- `pnpm test` (33 tests: 17 integration, 7 unit, 7 schema, 2 component)
 - `/review-state-machine` audit
 - Manual 409 UX test in browser
 
 ## Testing
 
-Tests derived from `acceptance-criteria.md` — one integration test per valid/invalid transition. AI suggested `beforeEach` DB reset when shared state caused failures; I validated 14/14 pass.
+Tests derived from `acceptance-criteria.md` — one integration test per valid/invalid transition. AI suggested `beforeEach` DB reset when shared state caused failures; I validated 33/33 pass.
 
 ## Debugging
 

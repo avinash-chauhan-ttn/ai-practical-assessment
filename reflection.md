@@ -4,7 +4,7 @@
 
 I built a Support Ticket Management app for the AI capability exercise: create and track tickets, assign agents, comment, search/filter, and move tickets through a strict status lifecycle. The part I cared most about getting right was the **state machine** — the backend must reject illegal transitions (e.g. Open → Closed) with a 409 and tell the UI which moves are allowed.
 
-Stack: React + Vite, Express, SQLite, Zod on the API, Axios on the frontend, Vitest for tests.
+Stack: React + Vite, Express, SQLite, Zod on the API, Axios on the frontend, Vitest for tests. Demo screenshots are in `docs/screenshots/` (see `docs/demo-walkthrough.md`).
 
 ## How I Used AI (across the lifecycle)
 
@@ -37,11 +37,13 @@ See `ai-prompts/` for prompts with what I accepted, changed, or rejected.
 
 4. **Generic 409 message in UI** — Axios interceptor was fine, but TicketList passed only `e.message` to ErrorBanner, losing `body.allowedTransitions`. Fixed to pass the full error object.
 
+5. **409 banner cleared immediately** — `loadTicket()` ran after `setError(err)` and reset error to null. Fixed order in `TicketDetail.jsx` (found while capturing screenshots).
+
 I did **not** blindly accept generated code — I ran tests and clicked through the UI after each major change.
 
 ## How I Validated AI Output
 
-- `pnpm test` after every backend change (now 29 tests including ErrorBanner component tests)
+- `pnpm test` after every backend change (now 33 tests including ErrorBanner component tests)
 - `pnpm run lint` before considering a task done
 - `/review-state-machine` — compared spec, code, and tests in one pass
 - Manual check: Open ticket → try Closed → must see allowed transitions in red banner
@@ -51,7 +53,6 @@ I did **not** blindly accept generated code — I ran tests and clicked through 
 - **Stretch:** auth, pagination, filter by assignee/priority
 - **CI:** GitHub Action running `pnpm test` + `pnpm run lint` on push
 - **More RTL tests** for CreateTicket and TicketDetail flows
-- **Screenshots** in `docs/screenshots/` from a recorded demo pass (walkthrough written in `docs/demo-walkthrough.md`)
 
 ## Reusable Workflow
 

@@ -1,7 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api';
-import { StatusBadge, PriorityBadge, ErrorBanner, formatDate } from '../components';
+import { StatusBadge, PriorityBadge, ErrorBanner } from '../components';
+import { formatDate } from '../utils';
 
 export default function TicketDetail({ users }) {
   const { id } = useParams();
@@ -63,8 +64,8 @@ export default function TicketDetail({ users }) {
         status: updated.status,
       });
     } catch (err) {
-      setError(err);
       await loadTicket();
+      setError(err);
     } finally {
       setSaving(false);
     }

@@ -57,6 +57,12 @@ describe('Zod schemas', () => {
       const result = parseUpdateTicket({});
       expect(result.success).toBe(false);
     });
+
+    it('rejects invalid status value', () => {
+      const result = parseUpdateTicket({ status: 'Foo' });
+      expect(result.success).toBe(false);
+      expect(result.errors.some((e) => e.field === 'status')).toBe(true);
+    });
   });
 
   describe('parseCreateComment', () => {

@@ -31,7 +31,7 @@ Open http://localhost:5173
 pnpm test
 ```
 
-29 tests: 14 integration, 6 Zod schema, 7 unit, 2 ErrorBanner component.
+33 tests: 17 integration, 7 Zod schema, 7 unit, 2 ErrorBanner component.
 
 ```bash
 pnpm run lint
@@ -115,7 +115,7 @@ See `tool-specific/cursor-workflow/cursor-rules-or-instructions.md` for the full
 | `pnpm run dev` | Start API + frontend |
 | `pnpm run dev:backend` | API only |
 | `pnpm run dev:frontend` | Frontend only |
-| `pnpm test` | Run all Vitest tests |
+| `pnpm test` | Run all Vitest tests (33) |
 | `pnpm run test:watch` | Vitest watch mode |
 | `pnpm run lint` | ESLint (backend + frontend) |
 | `pnpm run lint:fix` | ESLint with auto-fix |

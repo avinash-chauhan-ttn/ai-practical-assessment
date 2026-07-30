@@ -78,7 +78,7 @@ curl http://localhost:3001/api/tickets?search=login
 ## 7. Tests & lint
 
 ```bash
-pnpm test        # expect 29/29 pass
+pnpm test        # expect 33/33 pass
 pnpm run lint    # expect 0 errors
 ```
 
@@ -88,10 +88,10 @@ pnpm run lint    # expect 0 errors
 
 | # | Filename | Captured |
 |---|----------|----------|
-| 1 | `01-ticket-list.png` | ☐ |
-| 2 | `02-create-ticket.png` | ☐ |
-| 3 | `03-ticket-detail.png` | ☐ |
-| 4 | `04-invalid-transition.png` | ☐ |
-| 5 | `05-search-filter.png` | ☐ |
+| 1 | `01-ticket-list.png` | ☑ |
+| 2 | `02-create-ticket.png` | ☑ |
+| 3 | `03-ticket-detail.png` | ☑ |
+| 4 | `04-invalid-transition.png` | ☑ |
+| 5 | `05-search-filter.png` | ☑ |
 
 Save PNGs to `docs/screenshots/` and reference in submission form if asked.

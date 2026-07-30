@@ -206,5 +206,32 @@ describe('Ticket Status State Machine Integration Tests', () => {
       expect(res.status).toBe(200);
       expect(res.body.every((t) => t.status === 'In Progress')).toBe(true);
     });
+
+    it('rejects invalid status filter with 400', async () => {
+      const res = await request(app)
+        .get('/api/tickets')
+        .query({ status: 'Foo' });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('Invalid status filter');
+    });
+
+    it('rejects invalid priority on PATCH with 400', async () => {
+      const res = await request(app)
+        .patch('/api/tickets/1')
+        .send({ priority: 'urgent' });
+
+      expect(res.status).toBe(400);
+      expect(res.body.details.some((d) => d.field === 'priority')).toBe(true);
+    });
+
+    it('rejects empty comment message with 400', async () => {
+      const res = await request(app)
+        .post('/api/tickets/1/comments')
+        .send({ message: '   ', createdBy: 2 });
+
+      expect(res.status).toBe(400);
+      expect(res.body.details.some((d) => d.field === 'message')).toBe(true);
+    });
   });
 });

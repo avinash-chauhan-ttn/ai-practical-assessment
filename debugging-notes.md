@@ -28,3 +28,17 @@ Read `db.js` exports — `setDb` was exported but function definition was remove
 
 ### Final Fix
 Restored `setDb` function definition.
+
+## Issue 3: 409 error banner flashes and disappears on save failure
+
+### Problem
+After an invalid status transition, the red error banner appeared briefly then vanished. Users could not read the allowed transitions message.
+
+### How I Investigated
+Playwright screenshot script timed out waiting for `.error-banner`. Debug showed HTML contained the banner class but the locator count was 0 after `loadTicket()` ran.
+
+### Root Cause
+`handleSave` catch block called `setError(err)` then `await loadTicket()`, but `loadTicket()` starts with `setError(null)`.
+
+### Final Fix
+Reordered to `await loadTicket()` then `setError(err)` in `TicketDetail.jsx`.

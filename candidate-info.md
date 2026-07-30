@@ -28,6 +28,6 @@ pnpm install
 
 pnpm run db:setup
 pnpm run dev          # starts API (3001) and frontend (5173)
-pnpm test             # Vitest (29 tests)
+pnpm test             # Vitest (33 tests)
 pnpm run lint         # ESLint
 ```

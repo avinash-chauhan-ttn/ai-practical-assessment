@@ -11,3 +11,8 @@
 | No demo evidence | `docs/demo-walkthrough.md` + screenshots README |
 | No ErrorBanner tests | `tests/ErrorBanner.test.jsx` (2 RTL tests) |
 | No debounce on search | 300ms debounce on search input |
+| Screenshots missing | 5 PNGs added to `docs/screenshots/` |
+| 409 error cleared on save failure | `TicketDetail.jsx` — call `loadTicket()` before `setError(err)` |
+| Zod status as plain string | `statusSchema` enum in `schemas.js` |
+| ESLint react-refresh warning | Extracted `formatDate` to `utils.js` |
+| Missing edge-case API tests | +3 integration, +1 schema test (33 total) |
